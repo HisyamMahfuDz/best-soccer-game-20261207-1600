@@ -141,6 +141,9 @@ if (params.get('report') === '1') {
   document.body.setAttribute('data-scene-report', JSON.stringify(sceneReport()));
 }
 
+// Debug hook for play-testing: the live frame count and clock.
+window.__sunset = { get frame() { return state.frame; }, get clock() { return state.match.clock; }, get phase() { return state.match.phase; } };
+
 /** The human's move: run, sprint (stamina-gated), pass, shoot, tackle. */
 function updateControlled(dt) {
   const { input, ball } = state;

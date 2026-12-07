@@ -2,7 +2,7 @@
 // The ball rides with its owner while dribbled, and flies free on passes
 // and shots, with friction and a small bounce off the pitch walls.
 
-import { PITCH, GOAL_MOUTH, BALL_R, TEAMS, clamp, dist } from './config.js';
+import { PITCH, GOAL_MOUTH, GOAL_DEPTH, BALL_R, TEAMS, clamp, dist } from './config.js';
 
 /** A fresh ball at the centre spot, owned by nobody. */
 export function makeBall() {
