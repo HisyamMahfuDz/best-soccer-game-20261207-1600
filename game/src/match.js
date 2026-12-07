@@ -12,15 +12,15 @@ export function makeMatch() {
     clock: MATCH_SECONDS,
     scoreHome: 0,
     scoreAway: 0,
-    freeze: 0, // frames left in the goal celebration
+    freeze: 40, // a short breath (with the title card) before play resumes
     lastScorer: null, // 'home' | 'away' | null
     paused: false,
     winnerText: '',
   };
 }
 
-/** Reset both squads to formation and give the conceding team kick-off. */
-export function resetKickoff(state, concedingTeam) {
+/** Reset both squads to formation and give the restarting team kick-off. */
+export function resetKickoff(state, restartTeam) {
   const { squads, ball, match } = state;
   for (const key of ['home', 'away']) {
     for (const p of squads[key]) {
@@ -33,8 +33,8 @@ export function resetKickoff(state, concedingTeam) {
     }
   }
   resetBall(ball);
-  // The team that conceded restarts with the ball at the centre spot.
-  const taker = squads[concedingTeam][4];
+  // The restarting team takes the ball at the centre spot.
+  const taker = squads[restartTeam][4];
   taker.x = ball.x - 16;
   taker.y = ball.y;
   ball.owner = taker;

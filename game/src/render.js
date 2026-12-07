@@ -86,42 +86,42 @@ export function drawScoreboard(ctx, state) {
   const { match } = state;
   const controlled = state.controlled;
   ctx.fillStyle = 'rgba(12,18,26,0.92)';
-  ctx.fillRect(0, 0, CANVAS_W, 62);
+  ctx.fillRect(0, 0, CANVAS_W, 68);
   ctx.fillStyle = TEAMS.home.kit;
-  ctx.fillRect(0, 62, CANVAS_W, 4);
+  ctx.fillRect(0, 68, CANVAS_W, 4);
   ctx.textBaseline = 'middle';
   // Home side.
   ctx.fillStyle = TEAMS.home.kit;
-  ctx.fillRect(28, 14, 26, 26);
+  ctx.fillRect(28, 16, 26, 26);
   ctx.fillStyle = '#ffffff';
   ctx.font = 'bold 24px "Trebuchet MS", Verdana, sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText('EMBER FOXES', 64, 28);
+  ctx.fillText('EMBER FOXES', 64, 30);
   ctx.font = 'bold 13px "Trebuchet MS", Verdana, sans-serif';
   ctx.fillStyle = '#ffd23f';
-  ctx.fillText('HOME · ATTACK →', 64, 50);
-  // Score.
+  ctx.fillText('HOME · ATTACK →', 64, 54);
+  // Score, clock and phase stacked in the centre column so no two lines
+  // ever overlap: phase at the top, score in the middle, clock at the base.
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 40px "Trebuchet MS", Verdana, sans-serif';
-  ctx.fillText(`${match.scoreHome}  –  ${match.scoreAway}`, 640, 30);
-  // Clock + phase.
-  ctx.font = 'bold 24px "Trebuchet MS", Verdana, sans-serif';
-  ctx.fillStyle = match.clock <= 15 && match.phase === 'play' ? '#ff5a4e' : '#7fe3ff';
-  ctx.fillText(clockText(match), 640, 54);
-  ctx.font = 'bold 13px "Trebuchet MS", Verdana, sans-serif';
   ctx.fillStyle = '#aeb9c4';
-  ctx.fillText(match.phase === 'fulltime' ? 'FULL TIME' : match.phase === 'goal' ? 'GOAL!' : 'SUNSET CUP · 2:00 MATCH', 640, 14);
+  ctx.font = 'bold 12px "Trebuchet MS", Verdana, sans-serif';
+  ctx.fillText(match.phase === 'fulltime' ? 'FULL TIME' : match.phase === 'goal' ? 'GOAL!' : 'SUNSET CUP · 2:00 MATCH', 640, 11);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 32px "Trebuchet MS", Verdana, sans-serif';
+  ctx.fillText(`${match.scoreHome}  –  ${match.scoreAway}`, 640, 34);
+  ctx.font = 'bold 20px "Trebuchet MS", Verdana, sans-serif';
+  ctx.fillStyle = match.clock <= 15 && match.phase === 'play' ? '#ff5a4e' : '#7fe3ff';
+  ctx.fillText(clockText(match), 640, 58);
   // Away side.
   ctx.fillStyle = TEAMS.away.kit;
-  ctx.fillRect(CANVAS_W - 54, 14, 26, 26);
+  ctx.fillRect(CANVAS_W - 54, 16, 26, 26);
   ctx.fillStyle = '#ffffff';
   ctx.font = 'bold 24px "Trebuchet MS", Verdana, sans-serif';
   ctx.textAlign = 'right';
-  ctx.fillText('TIDE SHARKS', CANVAS_W - 64, 28);
+  ctx.fillText('TIDE SHARKS', CANVAS_W - 64, 30);
   ctx.font = 'bold 13px "Trebuchet MS", Verdana, sans-serif';
   ctx.fillStyle = '#7fe3ff';
-  ctx.fillText('← ATTACK · AWAY', CANVAS_W - 64, 50);
+  ctx.fillText('← ATTACK · AWAY', CANVAS_W - 64, 54);
   // Shot hint: where a click will send the ball, shown faintly.
   ctx.textAlign = 'left';
   ctx.fillStyle = '#aeb9c4';

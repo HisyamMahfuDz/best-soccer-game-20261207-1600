@@ -11,7 +11,7 @@ import { CANVAS_W, CANVAS_H, PITCH, PASS_SPEED, SHOT_SPEED, clamp } from './conf
 import { makeTeams, allPlayers, nearestPlayer, bestPassTarget, updateAiPlayer, updateStamina, tryTackle, canSprint, moveToward } from './players.js';
 import { makeBall, updateBall, kickBall, claimBall, clearOwners } from './ball.js';
 import { makeInput, moveVector } from './input.js';
-import { makeMatch, updateMatch, onGoal, clockText } from './match.js';
+import { makeMatch, updateMatch, onGoal, resetKickoff, clockText } from './match.js';
 import { makeCrowd, updateCrowd } from './crowd.js';
 import { drawFrame } from './render.js';
 import { ensureAudio, playKick, playPass, playWhistle, playGoalCheer } from './sound.js';
@@ -32,6 +32,8 @@ const state = {
 };
 
 state.controlled = nearestPlayer(state.squads.home, state.ball.x, state.ball.y);
+// The Foxes kick off the match: ball at the centre spot, title card up.
+resetKickoff(state, 'home');
 
 /** Place a player at an exact spot (used only by the staged scenes). */
 function place(team, number, fx, fy) {

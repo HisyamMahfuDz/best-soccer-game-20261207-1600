@@ -2,7 +2,7 @@
 // The ball rides with its owner while dribbled, and flies free on passes
 // and shots, with friction and a small bounce off the pitch walls.
 
-import { PITCH, GOAL_MOUTH, BALL_R, clamp, dist } from './config.js';
+import { PITCH, GOAL_MOUTH, BALL_R, TEAMS, clamp, dist } from './config.js';
 
 /** A fresh ball at the centre spot, owned by nobody. */
 export function makeBall() {
@@ -43,8 +43,14 @@ export function kickBall(ball, tx, ty, speed, lift = 0) {
 
 /** The ball sticks to its owner's feet, a step ahead of where they run. */
 function dribble(ball, owner) {
-  const dirX = owner.vx !== 0 || owner.vy !== 0 ? owner.vx : 0;
-  const dirY = owner.vx !== 0 || owner.vy !== 0 ? owner.vy : 0;
+  let dirX = owner.vx;
+  let dirY = owner.vy;
+  // Standing still, the ball rests ahead of the owner, toward the goal
+  // they attack — never hidden underneath their own circle.
+  if (Math.hypot(dirX, dirY) < 0.5) {
+    dirX = TEAMS[owner.team].attackDir;
+    dirY = 0;
+  }
   const len = Math.hypot(dirX, dirY) || 1;
   ball.x = owner.x + (dirX / len) * 20;
   ball.y = owner.y + (dirY / len) * 20;
